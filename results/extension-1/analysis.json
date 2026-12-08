@@ -1,0 +1,139 @@
+{
+ "n_queries": 24,
+ "mean_diff": -0.041666666666666664,
+ "ci95": [
+  -0.09583333333333334,
+  0.012499999999999999
+ ],
+ "discordant_queries": 10,
+ "wilcoxon_p": 0.1796875,
+ "verdict": "tie within 0.10",
+ "mechanism": {
+  "rename_sensitive_n": 19,
+  "rename_insensitive_n": 5,
+  "mean_diff_rename_sensitive": -0.0368421052631579,
+  "mean_diff_rename_insensitive": -0.06
+ },
+ "per_query": {
+  "d_fvbkv-lib-Marshalling-Math.i.dfy.Impl__Math.__default.lemma__div__denominator.smt2": {
+   "shuffle": 0.4,
+   "rename": 0.2,
+   "combined": 0.0
+  },
+  "d_fvbkv-lib-Math-mod_auto_proofs.i.dfy.Impl__Math____mod__auto__proofs__i.__default.lemma__mod__induction__forall.smt2": {
+   "shuffle": 0.4,
+   "rename": 1.0,
+   "combined": 0.4
+  },
+  "d_fvbkv-lib-Math-mod_auto_proofs.i.dfy.Impl__Math____mod__auto__proofs__i.__default.lemma__mod__induction__forall2.smt2": {
+   "shuffle": 0.3,
+   "rename": 0.0,
+   "combined": 0.3
+  },
+  "d_fvbkv-lib-Math-mul.i.dfy.Impl__Math____mul__i.__default.lemma__mul__nonnegative.smt2": {
+   "shuffle": 1.0,
+   "rename": 1.0,
+   "combined": 1.0
+  },
+  "d_fvbkv-lib-Base-BitsetLemmas.i.dfy.Impl__BitsetLemmas.__default.set__bit__to__1__self__uint64.smt2": {
+   "shuffle": 0.0,
+   "rename": 1.0,
+   "combined": 0.0
+  },
+  "d_fvbkv-lib-Base-BitsetLemmas.i.dfy.Impl__BitsetLemmas.__default.set__bit__to__0__self__uint64.smt2": {
+   "shuffle": 0.1,
+   "rename": 0.2,
+   "combined": 0.1
+  },
+  "d_lvbkv-lib-Checksums-BitLemmas.i.dfy.Impl__BitLemmas.__default.eq__from__unpack__LittleEndian__Uint32__eq.smt2": {
+   "shuffle": 0.4,
+   "rename": 0.0,
+   "combined": 0.2
+  },
+  "d_lvbkv-lib-Lang-LinearSequence.i.dfy.Impl__LinearSequence__i.__default.AllocAndMoveLseq.smt2": {
+   "shuffle": 0.2,
+   "rename": 0.3,
+   "combined": 0.5
+  },
+  "d_lvbkv-lib-DataStructures-LinearDList.i.dfy.Impl__DList.DList.InsertAfter.smt2": {
+   "shuffle": 1.0,
+   "rename": 1.0,
+   "combined": 1.0
+  },
+  "d_lvbkv-lib-DataStructures-LinearDList.i.dfy.Impl__DList.DList.InsertBefore.smt2": {
+   "shuffle": 1.0,
+   "rename": 1.0,
+   "combined": 1.0
+  },
+  "d_lvbkv-lib-Marshalling-GenericMarshalling.i.dfy.Impl__GenericMarshalling.__default.MarshallArray.smt2": {
+   "shuffle": 0.1,
+   "rename": 0.1,
+   "combined": 0.1
+  },
+  "d_lvbkv-lib-Marshalling-GenericMarshalling.i.dfy.Impl__GenericMarshalling.__default.MarshallByteArray.smt2": {
+   "shuffle": 0.4,
+   "rename": 0.6,
+   "combined": 0.3
+  },
+  "d_lvbkv-lib-Marshalling-GenericMarshalling.i.dfy.Impl__GenericMarshalling.__default.MarshallByteArrayInterior.smt2": {
+   "shuffle": 0.3,
+   "rename": 0.3,
+   "combined": 0.2
+  },
+  "d_fvbkv-lib-Marshalling-GenericMarshalling.i.dfy.Impl__GenericMarshalling.__default.MarshallUint64Array.smt2": {
+   "shuffle": 0.6,
+   "rename": 0.0,
+   "combined": 0.4
+  },
+  "d_fvbkv-lib-Marshalling-GenericMarshalling.i.dfy.Impl__GenericMarshalling.__default.MarshallUint32Array.smt2": {
+   "shuffle": 0.5,
+   "rename": 0.2,
+   "combined": 0.5
+  },
+  "d_fvbkv-lib-Marshalling-GenericMarshalling.i.dfy.Impl__GenericMarshalling.__default.MarshallArray.smt2": {
+   "shuffle": 0.5,
+   "rename": 0.4,
+   "combined": 0.2
+  },
+  "d_lvbkv-lib-Base-total_order_impl.i.dfy.Impl__Total__Order__Impl.__default.ArrayLargestLtePlus1Linear.smt2": {
+   "shuffle": 0.3,
+   "rename": 0.2,
+   "combined": 0.4
+  },
+  "d_fvbkv-lib-Buckets-PackedStringArray.i.dfy.Impl__PackedStringArray.__default.UniqueRepr.smt2": {
+   "shuffle": 0.2,
+   "rename": 0.0,
+   "combined": 0.3
+  },
+  "d_fvbkv-lib-Buckets-PackedStringArray.i.dfy.Impl__PackedStringArray.__default.WFpsaSubSeq.smt2": {
+   "shuffle": 0.6,
+   "rename": 0.6,
+   "combined": 0.6
+  },
+  "d_lvbkv-MapSpec-TSJMap_Refines_ThreeStateVersionedMap.i.dfy.Impl__TSJMap__Refines__ThreeStateVersionedMap.__default.RefinesReplay.smt2": {
+   "shuffle": 0.5,
+   "rename": 0.5,
+   "combined": 0.3
+  },
+  "d_fvbkv-lib-DataStructures-BtreeModel.i.dfy.Impl__BtreeModel.__default.SplitIndexAllKeys.smt2": {
+   "shuffle": 1.0,
+   "rename": 1.0,
+   "combined": 1.0
+  },
+  "d_lvbkv-lib-DataStructures-LinearContentMutableMap.i.dfy.Impl__LinearContentMutableMap.__default.Realloc.smt2": {
+   "shuffle": 1.0,
+   "rename": 1.0,
+   "combined": 1.0
+  },
+  "d_fvbkv-lib-DataStructures-MutableBtree.i.dfy.Impl__MutableBtree.__default.SubReprLowerBound.smt2": {
+   "shuffle": 0.0,
+   "rename": 0.0,
+   "combined": 0.0
+  },
+  "d_fvbkv-lib-DataStructures-LruImpl.i.dfy.Impl__LruImpl.LruImplQueue.Use.smt2": {
+   "shuffle": 1.0,
+   "rename": 1.0,
+   "combined": 1.0
+  }
+ }
+}

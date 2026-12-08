@@ -1,0 +1,9 @@
+{
+ "slug": "smt-mutation-stacking",
+ "institution": "Carnegie Mellon University",
+ "area": "automated reasoning: SMT proof instability under query mutations",
+ "accent": "#74a908",
+ "type_pairing": "Superclarendon headings / Seravek text / Menlo figures",
+ "archetype": "verdict-tape split: question and finding beside one query mutant tape",
+ "signature": "verdict tape: ten mutant cells per arm, filled for unsat, hatched for timeout, ringed for unknown"
+}

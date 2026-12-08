@@ -1,0 +1,16 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-06T00:55:24+0530",
+ "files": {
+  "PROTOCOL.md": "e76df3034f8897acb6d64918c090d409ea513d124c41f1e73b5ccc5ca4c52972",
+  "environment/pyproject.toml": "bf0fd11e9321186425de90efa20ae9d7af8a1746ab3ebf3ddab1c72b3f5c9626",
+  "environment/uv.lock": "badc0073d8a93f16944816d4f9703686285158f76918c1976d9f43264f7a04e8",
+  "scripts/analyze.py": "68944ce41efe1c0e8ff9a97483e385f11d3c2afe30c9577e828df1203013be7d",
+  "scripts/run_mutants.py": "76f5b2b9aff2bbbf76f78491193334c01f357f5862c3a9ed84f4909d3ee1bc3a",
+  "src/cohort.py": "687c11c6688d72398ceb3faf57141b33a2fc60b47bc4cdfa753a4c79dc386827",
+  "src/mutate.py": "70df63cb7d4c27f64f54ef8c2d57d6da647a6078b0890f2c53be20a1d02371b2",
+  "src/solve.py": "fc23b1e9ac52d2b8e1c37fd8c32ee88ea534d286560513936de0da897483d83e",
+  "tests/test_analyze.py": "0039048acadf61d5d15cbaec0fb6c7a144ad51d0b20d4233433c67c894621673",
+  "tests/test_mutate.py": "c84f761a5680070ca23a7527dd2cb1b3b36e54af208b3e0372976cfcfbe1e027"
+ }
+}

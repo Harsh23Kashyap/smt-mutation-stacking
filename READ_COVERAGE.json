@@ -1,0 +1,59 @@
+{
+  "paper": {
+    "title": "Mariposa: Measuring SMT Instability in Automated Program Verification",
+    "version": "FMCAD 2023 camera-ready PDF from the author homepage",
+    "url": "https://www.andrew.cmu.edu/user/bparno/papers/mariposa.pdf",
+    "pdf_sha256": "19818e00d89acfcaa2ad4ad391dcefdc930931c9442398674a1e5454965f7d9f"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "I Introduction",
+    "II Related Work",
+    "III Methodology (A to F)",
+    "IV Experiments (A to D, RQ1 to RQ6)",
+    "V The Mariposa Benchmark",
+    "VI Limitations",
+    "VII Conclusion"
+  ],
+  "pages_total": 11,
+  "pages_read": 9,
+  "pages_skimmed": 2,
+  "figures_total": 10,
+  "figures_inspected": [
+    "Fig. 1 (text)",
+    "Fig. 2 (text)",
+    "Table I (text)",
+    "Table II (text)",
+    "Fig. 3 (image, page 7)",
+    "Fig. 4 (image, page 7)",
+    "Fig. 5 (image, page 8)",
+    "Fig. 6 (image, page 8)",
+    "Fig. 7 (image, page 8)",
+    "Table III (text)"
+  ],
+  "code": {
+    "repo": "https://github.com/secure-foundations/mariposa",
+    "commit": "8646e7b1c601f7154e93d85ebb1083ce1ed47f95",
+    "license": "MIT",
+    "files_read": [
+      {"path": "LICENSE", "lines": 21},
+      {"path": "README.md", "lines": 60},
+      {"path": "src/base/query_analyzer.py", "lines": 137},
+      {"path": "src/smt2action/src/query_mutate.rs", "lines": 117},
+      {"path": "config/analyzers.json", "lines": 43},
+      {"path": "config/expers.json", "lines": 17}
+    ]
+  },
+  "excluded": [
+    {"path": "pages 10 to 11", "reason": "references, skimmed only"},
+    {"path": "src/ (all other files)", "reason": "not on the reproduced code path: proof cores, debugger, plots, bisection"},
+    {"path": "mariposa-data experiments/ sqlite chunks", "reason": "not downloaded; sparse checkout holds only benchmarks/unstable_core and benchmarks/stable_core"}
+  ],
+  "open_questions": [
+    "The paper describes a Z-test categorizer, but config/analyzers.json at this commit sets the default method to 'cutoff'. Which method produced the benchmark labels is not stated in the code.",
+    "In _categorize_z_test the thresholds are divided by 100 (r_solvable/100), while the config stores them as fractions (0.05, 0.95). At face value that tests against 0.0005 and 0.0095. This needs checking against the git history before reuse.",
+    "The paper says shuffling reorders assert commands; shuffle_commands at this commit shuffles only within contiguous runs of asserts unless lower=true. Which variant the paper used is not stated.",
+    "The tech report (doi 10.1184/R1/23905905) holds per-project results deferred from the paper; not read."
+  ]
+}

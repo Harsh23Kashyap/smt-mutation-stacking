@@ -1,0 +1,10 @@
+[project]
+name = "mariposa-scaled"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "z3-solver==4.12.2.0",
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "pytest==8.3.5",
+]

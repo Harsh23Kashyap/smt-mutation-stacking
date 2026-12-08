@@ -1,0 +1,4876 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "source_run": "results/extension-1",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 24 Mariposa unstable core queries under Z3 4.12.2 with a 10 s limit, stacking a symbol rename on a shuffle did not raise the mutant failure share: mean paired difference -0.042, 95% interval -0.096 to 0.013.",
+   "display_values": [
+    "24",
+    "4.12.2",
+    "10",
+    "-0.042",
+    "95",
+    "-0.096",
+    "0.013"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "10 of 24 queries had a nonzero difference, above the floor of 8, and the whole interval sits inside the margin of plus or minus 0.10, so the sealed verdict is a tie; the Wilcoxon p was 0.18.",
+   "display_values": [
+    "10",
+    "24",
+    "8",
+    "0.10",
+    "0.18"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Failures out of 240 mutants per arm: shuffle 118, rename 116, combined 108; the original query failed on 15 of 24.",
+   "display_values": [
+    "240",
+    "118",
+    "116",
+    "108",
+    "15",
+    "24"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "All 744 of 744 solver calls completed: 387 unsat, 266 timeout, 91 unknown, zero sat, zero parse errors.",
+   "display_values": [
+    "744",
+    "387",
+    "266",
+    "91"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Mean difference was -0.037 on the 19 queries where rename alone ever failed and -0.060 on the 5 where it never did, opposite to the separate-sources prediction.",
+   "display_values": [
+    "-0.037",
+    "19",
+    "-0.060",
+    "5"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "On 6 of 24 queries shuffle already failed 10 of 10 mutants, so the difference there could only be zero or below.",
+   "display_values": [
+    "6",
+    "24",
+    "10"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "A separately written validator passed 18 of 18 checks, recomputed every number, and rejected 4 of 4 corrupted inputs.",
+   "display_values": [
+    "18",
+    "4"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A clean rerun gave the same tie verdict with mean difference -0.0375 (interval -0.092 to 0.017); per call the verdict matched on 742 of 744.",
+   "display_values": [
+    "-0.0375",
+    "-0.092",
+    "0.017",
+    "742",
+    "744"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Planned minimum detectable effect at 24 queries was about 0.27 failure share; the tie rests on the equivalence margin, not on power for small gains.",
+   "display_values": [
+    "24",
+    "0.27"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "Baseline on an 8-query development slice with 4 mutants per method at 10 s: the 4 stable core queries succeeded on 52 of 52 calls and the 4 unstable core queries on 24 of 52, with zero sat verdicts, the same ordering the paper reports.",
+   "display_values": [
+    "8",
+    "4",
+    "10",
+    "52",
+    "24",
+    "0"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Scope: one Z3 version, a 10 s limit where the paper used 60 s, and 24 of the 60 unstable core queries, chosen by small file size and mostly from the Dafny projects; the rename leaves datatype constructors untouched.",
+   "display_values": [
+    "10",
+    "60",
+    "24",
+    "60"
+   ]
+  }
+ ],
+ "queries": [
+  {
+   "file": "d_fvbkv-lib-Marshalling-Math.i.dfy.Impl__Math.__default.lemma__div__denominator.smt2",
+   "name": "lemma_div_denominator",
+   "project": "fvbkv",
+   "original": {
+    "verdict": "timeout",
+    "seconds": 10.037,
+    "success": false
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 3.277,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.024,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 3.293,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.035,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 0.247,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 2.674,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.487,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.034,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 1.784,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.027,
+      "success": false
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.025,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 0.798,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 0.891,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 0.778,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 1.297,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 0.518,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 2.009,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.045,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 2.838,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 8.691,
+      "success": true
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 1.678,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 0.924,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 2.15,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 1.738,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 1.788,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 0.997,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.802,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 1.568,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 0.441,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 1.081,
+      "success": true
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_fvbkv-lib-Math-mod_auto_proofs.i.dfy.Impl__Math____mod__auto__proofs__i.__default.lemma__mod__induction__forall.smt2",
+   "name": "lemma_mod_induction_forall",
+   "project": "fvbkv",
+   "original": {
+    "verdict": "timeout",
+    "seconds": 10.046,
+    "success": false
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.044,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 0.177,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 0.089,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.042,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 0.111,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 0.109,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.091,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 0.145,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.066,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 0.303,
+      "success": true
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.071,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.046,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.123,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.087,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.033,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.051,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.082,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.23,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.037,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.091,
+      "success": false
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.069,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 0.135,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 0.207,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.045,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 0.137,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 0.202,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.1,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 0.128,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.085,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 0.173,
+      "success": true
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_fvbkv-lib-Math-mod_auto_proofs.i.dfy.Impl__Math____mod__auto__proofs__i.__default.lemma__mod__induction__forall2.smt2",
+   "name": "lemma_mod_induction_forall2",
+   "project": "fvbkv",
+   "original": {
+    "verdict": "unsat",
+    "seconds": 0.319,
+    "success": true
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.058,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.131,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 0.14,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 0.266,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 0.147,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.128,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.144,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 0.179,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 0.14,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 0.27,
+      "success": true
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 0.272,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 0.294,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 0.207,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 0.241,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 0.295,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 0.249,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.549,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 0.463,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 0.388,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 0.354,
+      "success": true
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.059,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.073,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 0.302,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 0.311,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 0.314,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.033,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.32,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 0.251,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 0.236,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 0.15,
+      "success": true
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_fvbkv-lib-Math-mul.i.dfy.Impl__Math____mul__i.__default.lemma__mul__nonnegative.smt2",
+   "name": "lemma_mul_nonnegative",
+   "project": "fvbkv",
+   "original": {
+    "verdict": "timeout",
+    "seconds": 10.043,
+    "success": false
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.117,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.133,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.073,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.049,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.185,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.089,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.108,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.111,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.084,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.049,
+      "success": false
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.053,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.059,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.063,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.041,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.061,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.084,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.076,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.104,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.054,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.061,
+      "success": false
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.044,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.069,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.054,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.051,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.03,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.043,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.085,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.073,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.075,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.068,
+      "success": false
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_fvbkv-lib-Base-BitsetLemmas.i.dfy.Impl__BitsetLemmas.__default.set__bit__to__1__self__uint64.smt2",
+   "name": "set_bit_to_1_self_uint64",
+   "project": "fvbkv",
+   "original": {
+    "verdict": "timeout",
+    "seconds": 10.082,
+    "success": false
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 0.312,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 0.235,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 0.283,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 0.186,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 0.21,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 0.336,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.399,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 0.386,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 0.293,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 0.277,
+      "success": true
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.049,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.072,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.092,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.03,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.076,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.035,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.305,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.05,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.081,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.116,
+      "success": false
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 0.537,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 0.355,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 0.327,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 0.4,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 0.203,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 0.242,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.311,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 0.319,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 0.255,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 0.317,
+      "success": true
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_fvbkv-lib-Base-BitsetLemmas.i.dfy.Impl__BitsetLemmas.__default.set__bit__to__0__self__uint64.smt2",
+   "name": "set_bit_to_0_self_uint64",
+   "project": "fvbkv",
+   "original": {
+    "verdict": "timeout",
+    "seconds": 10.057,
+    "success": false
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 0.25,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 0.474,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 0.316,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 0.154,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 0.332,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 0.296,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.303,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 0.302,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 0.252,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.078,
+      "success": false
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 0.223,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 0.229,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 0.305,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 0.126,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 0.283,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.03,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.245,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 0.2,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.06,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 0.14,
+      "success": true
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 0.229,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 0.321,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 0.172,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 0.316,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 0.225,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 0.392,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.332,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 0.307,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 0.34,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.061,
+      "success": false
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_lvbkv-lib-Checksums-BitLemmas.i.dfy.Impl__BitLemmas.__default.eq__from__unpack__LittleEndian__Uint32__eq.smt2",
+   "name": "eq_from_unpack_LittleEndian_Uint32_eq",
+   "project": "lvbkv",
+   "original": {
+    "verdict": "unsat",
+    "seconds": 1.774,
+    "success": true
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 0.807,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.033,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 2.838,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 1.231,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.031,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.03,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.778,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.091,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 0.241,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 1.23,
+      "success": true
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 1.379,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 1.427,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 1.146,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 1.423,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 1.525,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 1.757,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 1.865,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 1.881,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 1.793,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 1.816,
+      "success": true
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 0.863,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.031,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 1.657,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 0.393,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.042,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 0.3,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.226,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 0.885,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 1.024,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 1.258,
+      "success": true
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_lvbkv-lib-Lang-LinearSequence.i.dfy.Impl__LinearSequence__i.__default.AllocAndMoveLseq.smt2",
+   "name": "AllocAndMoveLseq",
+   "project": "lvbkv",
+   "original": {
+    "verdict": "unknown",
+    "seconds": 0.427,
+    "success": false
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 0.533,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 0.605,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 0.539,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 0.486,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 0.467,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 0.547,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.896,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unknown",
+      "seconds": 0.517,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "unknown",
+      "seconds": 0.796,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 0.893,
+      "success": true
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 0.664,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unknown",
+      "seconds": 0.655,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "unknown",
+      "seconds": 0.611,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 0.511,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 0.367,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 0.461,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.708,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 0.567,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 0.779,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unknown",
+      "seconds": 0.55,
+      "success": false
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "unknown",
+      "seconds": 0.479,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 0.715,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unknown",
+      "seconds": 0.65,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 0.779,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 0.84,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unknown",
+      "seconds": 0.616,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.741,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 0.814,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unknown",
+      "seconds": 0.484,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "unknown",
+      "seconds": 0.364,
+      "success": false
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_lvbkv-lib-DataStructures-LinearDList.i.dfy.Impl__DList.DList.InsertAfter.smt2",
+   "name": "InsertAfter",
+   "project": "lvbkv",
+   "original": {
+    "verdict": "timeout",
+    "seconds": 10.121,
+    "success": false
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.161,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.034,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.049,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.052,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.037,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.03,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.073,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.099,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.103,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.05,
+      "success": false
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.103,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.074,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.099,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "unknown",
+      "seconds": 9.493,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.147,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.027,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.071,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.043,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.087,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.123,
+      "success": false
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.083,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.078,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.079,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.106,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.067,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.086,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.097,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.03,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.037,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.04,
+      "success": false
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_lvbkv-lib-DataStructures-LinearDList.i.dfy.Impl__DList.DList.InsertBefore.smt2",
+   "name": "InsertBefore",
+   "project": "lvbkv",
+   "original": {
+    "verdict": "timeout",
+    "seconds": 10.086,
+    "success": false
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.066,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.038,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.124,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.066,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.09,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.083,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.085,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "unknown",
+      "seconds": 9.492,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.072,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.073,
+      "success": false
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.048,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.033,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.084,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.027,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.067,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.025,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "unknown",
+      "seconds": 4.792,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.06,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.118,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.037,
+      "success": false
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.034,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.039,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.071,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.057,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.058,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.048,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.08,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.057,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.052,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.064,
+      "success": false
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_lvbkv-lib-Marshalling-GenericMarshalling.i.dfy.Impl__GenericMarshalling.__default.MarshallArray.smt2",
+   "name": "MarshallArray",
+   "project": "lvbkv",
+   "original": {
+    "verdict": "unsat",
+    "seconds": 1.713,
+    "success": true
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 1.544,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unknown",
+      "seconds": 3.075,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 3.112,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 3.228,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 2.932,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 3.152,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 1.897,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 1.86,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 2.054,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 1.205,
+      "success": true
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 2.503,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 6.729,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 2.425,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 6.246,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unknown",
+      "seconds": 5.028,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 6.104,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 4.186,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 4.53,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 2.302,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 3.982,
+      "success": true
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 1.562,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 1.712,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 2.258,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 1.553,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 2.76,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 2.06,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 1.697,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 4.942,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unknown",
+      "seconds": 4.019,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 3.563,
+      "success": true
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_lvbkv-lib-Marshalling-GenericMarshalling.i.dfy.Impl__GenericMarshalling.__default.MarshallByteArray.smt2",
+   "name": "MarshallByteArray",
+   "project": "lvbkv",
+   "original": {
+    "verdict": "unknown",
+    "seconds": 0.563,
+    "success": false
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 2.731,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unknown",
+      "seconds": 1.914,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 4.378,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 1.758,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 3.296,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 3.57,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unknown",
+      "seconds": 2.74,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "unknown",
+      "seconds": 2.453,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 2.701,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unknown",
+      "seconds": 3.141,
+      "success": false
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "unknown",
+      "seconds": 1.601,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "unknown",
+      "seconds": 1.016,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "unknown",
+      "seconds": 1.155,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 1.866,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 0.942,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unknown",
+      "seconds": 0.55,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "unknown",
+      "seconds": 1.304,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "unknown",
+      "seconds": 0.58,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 1.196,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 1.308,
+      "success": true
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 2.418,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 2.929,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 4.595,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unknown",
+      "seconds": 4.556,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "unknown",
+      "seconds": 3.15,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 3.781,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 2.729,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 3.216,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 2.553,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unknown",
+      "seconds": 1.982,
+      "success": false
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_lvbkv-lib-Marshalling-GenericMarshalling.i.dfy.Impl__GenericMarshalling.__default.MarshallByteArrayInterior.smt2",
+   "name": "MarshallByteArrayInterior",
+   "project": "lvbkv",
+   "original": {
+    "verdict": "unsat",
+    "seconds": 1.794,
+    "success": true
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 2.597,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 1.711,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unknown",
+      "seconds": 3.222,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 1.724,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 2.064,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 2.527,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 1.666,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unknown",
+      "seconds": 2.135,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 3.481,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unknown",
+      "seconds": 1.546,
+      "success": false
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 5.257,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 3.414,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unknown",
+      "seconds": 2.856,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 2.649,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 2.73,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 2.626,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 3.513,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 3.859,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unknown",
+      "seconds": 1.7,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "unknown",
+      "seconds": 2.824,
+      "success": false
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 2.898,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unknown",
+      "seconds": 1.805,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 2.465,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 2.576,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 2.338,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 0.844,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 2.018,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unknown",
+      "seconds": 4.087,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 3.347,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 2.681,
+      "success": true
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_fvbkv-lib-Marshalling-GenericMarshalling.i.dfy.Impl__GenericMarshalling.__default.MarshallUint64Array.smt2",
+   "name": "MarshallUint64Array",
+   "project": "fvbkv",
+   "original": {
+    "verdict": "unsat",
+    "seconds": 1.512,
+    "success": true
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 3.424,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unknown",
+      "seconds": 3.681,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "unknown",
+      "seconds": 3.167,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 3.754,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unknown",
+      "seconds": 2.004,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "unknown",
+      "seconds": 2.068,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 4.019,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unknown",
+      "seconds": 4.809,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 2.586,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unknown",
+      "seconds": 1.949,
+      "success": false
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 1.835,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 2.457,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 1.513,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 1.382,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 1.687,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 1.626,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.99,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 1.034,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 2.552,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 1.863,
+      "success": true
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 2.659,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unknown",
+      "seconds": 3.183,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 2.64,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 3.681,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unknown",
+      "seconds": 2.33,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "unknown",
+      "seconds": 5.039,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 2.412,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unknown",
+      "seconds": 1.515,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 1.438,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 2.087,
+      "success": true
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_fvbkv-lib-Marshalling-GenericMarshalling.i.dfy.Impl__GenericMarshalling.__default.MarshallUint32Array.smt2",
+   "name": "MarshallUint32Array",
+   "project": "fvbkv",
+   "original": {
+    "verdict": "unknown",
+    "seconds": 4.046,
+    "success": false
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 2.601,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unknown",
+      "seconds": 1.442,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 2.189,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unknown",
+      "seconds": 0.945,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "unknown",
+      "seconds": 1.357,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "unknown",
+      "seconds": 0.829,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "unknown",
+      "seconds": 0.749,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 2.119,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 1.545,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 1.21,
+      "success": true
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "unknown",
+      "seconds": 1.787,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 2.094,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 2.096,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 2.504,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unknown",
+      "seconds": 1.251,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 2.286,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 2.388,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 2.61,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 1.985,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 1.698,
+      "success": true
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "unknown",
+      "seconds": 0.779,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 2.222,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 1.511,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 2.071,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unknown",
+      "seconds": 0.922,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "unknown",
+      "seconds": 0.807,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "unknown",
+      "seconds": 0.889,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 1.723,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unknown",
+      "seconds": 1.184,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 1.644,
+      "success": true
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_fvbkv-lib-Marshalling-GenericMarshalling.i.dfy.Impl__GenericMarshalling.__default.MarshallArray.smt2",
+   "name": "MarshallArray",
+   "project": "fvbkv",
+   "original": {
+    "verdict": "unknown",
+    "seconds": 1.927,
+    "success": false
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "unknown",
+      "seconds": 7.063,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 2.841,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unknown",
+      "seconds": 3.468,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.04,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 3.537,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 4.774,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 3.925,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.137,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "unknown",
+      "seconds": 6.351,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 3.427,
+      "success": true
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "unknown",
+      "seconds": 7.075,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 3.217,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 2.579,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unknown",
+      "seconds": 1.469,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 3.913,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 3.337,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.035,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "unknown",
+      "seconds": 3.734,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 3.482,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 4.593,
+      "success": true
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "unknown",
+      "seconds": 3.056,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 2.328,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 3.856,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 3.135,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 2.545,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 2.391,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 1.975,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 5.149,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.078,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 3.348,
+      "success": true
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_lvbkv-lib-Base-total_order_impl.i.dfy.Impl__Total__Order__Impl.__default.ArrayLargestLtePlus1Linear.smt2",
+   "name": "ArrayLargestLtePlus1Linear",
+   "project": "lvbkv",
+   "original": {
+    "verdict": "unsat",
+    "seconds": 0.326,
+    "success": true
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 0.665,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unknown",
+      "seconds": 0.854,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "unknown",
+      "seconds": 0.689,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "unknown",
+      "seconds": 0.744,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 0.595,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 0.69,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.638,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 0.623,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 0.717,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 0.786,
+      "success": true
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 0.579,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 0.556,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 0.485,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 0.552,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unknown",
+      "seconds": 0.299,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 0.366,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.345,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 0.372,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unknown",
+      "seconds": 0.338,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 0.351,
+      "success": true
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "unknown",
+      "seconds": 0.332,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "unknown",
+      "seconds": 0.47,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 0.387,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 0.374,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unknown",
+      "seconds": 0.331,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 0.659,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.534,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unknown",
+      "seconds": 0.559,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 0.379,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 0.946,
+      "success": true
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_fvbkv-lib-Buckets-PackedStringArray.i.dfy.Impl__PackedStringArray.__default.UniqueRepr.smt2",
+   "name": "UniqueRepr",
+   "project": "fvbkv",
+   "original": {
+    "verdict": "unsat",
+    "seconds": 0.864,
+    "success": true
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 1.523,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 0.629,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unknown",
+      "seconds": 1.224,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 1.24,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 1.533,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 1.321,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 1.458,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 1.536,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 1.796,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unknown",
+      "seconds": 1.567,
+      "success": false
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 1.238,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 1.127,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 1.111,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 1.056,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 0.968,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 0.944,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.649,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 0.721,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 0.886,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 0.913,
+      "success": true
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 0.91,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 0.821,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 0.723,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unknown",
+      "seconds": 0.574,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 0.6,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 0.472,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unknown",
+      "seconds": 1.496,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 1.346,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 1.469,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unknown",
+      "seconds": 1.473,
+      "success": false
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_fvbkv-lib-Buckets-PackedStringArray.i.dfy.Impl__PackedStringArray.__default.WFpsaSubSeq.smt2",
+   "name": "WFpsaSubSeq",
+   "project": "fvbkv",
+   "original": {
+    "verdict": "timeout",
+    "seconds": 10.048,
+    "success": false
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 3.142,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.038,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.137,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.043,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.054,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 2.784,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 2.448,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.034,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 3.989,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 11.685,
+      "success": false
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.072,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "unknown",
+      "seconds": 3.72,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 3.975,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.928,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 3.828,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unknown",
+      "seconds": 2.542,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 2.656,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.036,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 2.557,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.033,
+      "success": false
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.055,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.107,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "unknown",
+      "seconds": 1.491,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.032,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 2.956,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 2.997,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 3.813,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.044,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 2.355,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.059,
+      "success": false
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_lvbkv-MapSpec-TSJMap_Refines_ThreeStateVersionedMap.i.dfy.Impl__TSJMap__Refines__ThreeStateVersionedMap.__default.RefinesReplay.smt2",
+   "name": "RefinesReplay",
+   "project": "lvbkv",
+   "original": {
+    "verdict": "unsat",
+    "seconds": 3.938,
+    "success": true
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.032,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 2.53,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.04,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.061,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 3.326,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.058,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 3.263,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 2.969,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.04,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 2.005,
+      "success": true
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 1.587,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.054,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.054,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 0.973,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 1.303,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.207,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 2.094,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 1.773,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.075,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.074,
+      "success": false
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.044,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 2.393,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 1.217,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.032,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 1.201,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 2.437,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 2.113,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 1.764,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.062,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 4.325,
+      "success": true
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_fvbkv-lib-DataStructures-BtreeModel.i.dfy.Impl__BtreeModel.__default.SplitIndexAllKeys.smt2",
+   "name": "SplitIndexAllKeys",
+   "project": "fvbkv",
+   "original": {
+    "verdict": "timeout",
+    "seconds": 10.035,
+    "success": false
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.043,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.042,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.085,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.101,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.087,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.085,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.083,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.034,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.039,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.075,
+      "success": false
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.084,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.056,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.115,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.086,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.249,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.05,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.11,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.03,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.084,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.122,
+      "success": false
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.088,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.083,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.119,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.035,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.174,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.034,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.036,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.048,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.035,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.137,
+      "success": false
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_lvbkv-lib-DataStructures-LinearContentMutableMap.i.dfy.Impl__LinearContentMutableMap.__default.Realloc.smt2",
+   "name": "Realloc",
+   "project": "lvbkv",
+   "original": {
+    "verdict": "timeout",
+    "seconds": 10.028,
+    "success": false
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.042,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.11,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.044,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.049,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.037,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.079,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.039,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.079,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.026,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.028,
+      "success": false
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.049,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.154,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.053,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.153,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.031,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.089,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.12,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.079,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.073,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.053,
+      "success": false
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.094,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.038,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.037,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.058,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.08,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.027,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.044,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.098,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.112,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.179,
+      "success": false
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_fvbkv-lib-DataStructures-MutableBtree.i.dfy.Impl__MutableBtree.__default.SubReprLowerBound.smt2",
+   "name": "SubReprLowerBound",
+   "project": "fvbkv",
+   "original": {
+    "verdict": "unsat",
+    "seconds": 1.064,
+    "success": true
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 0.833,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 0.895,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 0.777,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 0.887,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 0.828,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 0.552,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.555,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 0.899,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 0.976,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 0.83,
+      "success": true
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 1.205,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 1.166,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 0.958,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 0.907,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 0.906,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 1.019,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 0.666,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 0.654,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 0.783,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 0.721,
+      "success": true
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "unsat",
+      "seconds": 0.618,
+      "success": true
+     },
+     {
+      "seed": 2,
+      "verdict": "unsat",
+      "seconds": 0.635,
+      "success": true
+     },
+     {
+      "seed": 3,
+      "verdict": "unsat",
+      "seconds": 0.591,
+      "success": true
+     },
+     {
+      "seed": 4,
+      "verdict": "unsat",
+      "seconds": 0.77,
+      "success": true
+     },
+     {
+      "seed": 5,
+      "verdict": "unsat",
+      "seconds": 1.245,
+      "success": true
+     },
+     {
+      "seed": 6,
+      "verdict": "unsat",
+      "seconds": 1.127,
+      "success": true
+     },
+     {
+      "seed": 7,
+      "verdict": "unsat",
+      "seconds": 1.266,
+      "success": true
+     },
+     {
+      "seed": 8,
+      "verdict": "unsat",
+      "seconds": 1.109,
+      "success": true
+     },
+     {
+      "seed": 9,
+      "verdict": "unsat",
+      "seconds": 1.148,
+      "success": true
+     },
+     {
+      "seed": 10,
+      "verdict": "unsat",
+      "seconds": 1.063,
+      "success": true
+     }
+    ]
+   }
+  },
+  {
+   "file": "d_fvbkv-lib-DataStructures-LruImpl.i.dfy.Impl__LruImpl.LruImplQueue.Use.smt2",
+   "name": "Use",
+   "project": "fvbkv",
+   "original": {
+    "verdict": "timeout",
+    "seconds": 10.035,
+    "success": false
+   },
+   "arms": {
+    "shuffle": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.126,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.106,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.046,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.386,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.172,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "unknown",
+      "seconds": 6.557,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.12,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.046,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.029,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.099,
+      "success": false
+     }
+    ],
+    "rename": [
+     {
+      "seed": 1,
+      "verdict": "timeout",
+      "seconds": 10.03,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "unknown",
+      "seconds": 4.79,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.108,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "unknown",
+      "seconds": 5.431,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.042,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.081,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.078,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.043,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.042,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.034,
+      "success": false
+     }
+    ],
+    "combined": [
+     {
+      "seed": 1,
+      "verdict": "unknown",
+      "seconds": 5.997,
+      "success": false
+     },
+     {
+      "seed": 2,
+      "verdict": "timeout",
+      "seconds": 10.057,
+      "success": false
+     },
+     {
+      "seed": 3,
+      "verdict": "timeout",
+      "seconds": 10.063,
+      "success": false
+     },
+     {
+      "seed": 4,
+      "verdict": "timeout",
+      "seconds": 10.041,
+      "success": false
+     },
+     {
+      "seed": 5,
+      "verdict": "timeout",
+      "seconds": 10.043,
+      "success": false
+     },
+     {
+      "seed": 6,
+      "verdict": "timeout",
+      "seconds": 10.033,
+      "success": false
+     },
+     {
+      "seed": 7,
+      "verdict": "timeout",
+      "seconds": 10.083,
+      "success": false
+     },
+     {
+      "seed": 8,
+      "verdict": "timeout",
+      "seconds": 10.141,
+      "success": false
+     },
+     {
+      "seed": 9,
+      "verdict": "timeout",
+      "seconds": 10.066,
+      "success": false
+     },
+     {
+      "seed": 10,
+      "verdict": "timeout",
+      "seconds": 10.087,
+      "success": false
+     }
+    ]
+   }
+  }
+ ],
+ "data_sha256": "254f839f3fa670f326b9f4cd591bf1de628ea8bf7c97adc7278b78a54196802b"
+}

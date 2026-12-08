@@ -1,0 +1,180 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 24 Mariposa unstable core queries under Z3 4.12.2 with a 10 s limit, stacking a symbol rename on a shuffle did not raise the mutant failure share: mean paired difference -0.042, 95% interval -0.096 to 0.013.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-1/analysis.json#/mean_diff",
+    "results/extension-1/analysis.json#/ci95",
+    "results/extension-validation.json#/recomputed/primary_endpoint"
+   ],
+   "display_values": [
+    "24",
+    "4.12.2",
+    "10",
+    "-0.042",
+    "95",
+    "-0.096",
+    "0.013"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "10 of 24 queries had a nonzero difference, above the floor of 8, and the whole interval sits inside the margin of plus or minus 0.10, so the sealed verdict is a tie; the Wilcoxon p was 0.18.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-1/analysis.json#/discordant_queries",
+    "results/extension-1/analysis.json#/verdict",
+    "results/extension-1/analysis.json#/wilcoxon_p",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "10",
+    "24",
+    "8",
+    "0.10",
+    "0.18"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Failures out of 240 mutants per arm: shuffle 118, rename 116, combined 108; the original query failed on 15 of 24.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/arm_failures",
+    "results/extension-validation.json#/recomputed/arm_calls",
+    "results/extension-validation.json#/recomputed/original_failed"
+   ],
+   "display_values": [
+    "240",
+    "118",
+    "116",
+    "108",
+    "15",
+    "24"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "All 744 of 744 solver calls completed: 387 unsat, 266 timeout, 91 unknown, zero sat, zero parse errors.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-run.json#/receipts",
+    "results/extension-validation.json#/recomputed/verdicts"
+   ],
+   "display_values": [
+    "744",
+    "387",
+    "266",
+    "91"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Mean difference was -0.037 on the 19 queries where rename alone ever failed and -0.060 on the 5 where it never did, opposite to the separate-sources prediction.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/mean_diff_rename_sensitive",
+    "results/extension-validation.json#/recomputed/mean_diff_rename_insensitive",
+    "results/extension-validation.json#/recomputed/rename_sensitive_n",
+    "results/extension-validation.json#/recomputed/rename_insensitive_n"
+   ],
+   "display_values": [
+    "-0.037",
+    "19",
+    "-0.060",
+    "5"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "On 6 of 24 queries shuffle already failed 10 of 10 mutants, so the difference there could only be zero or below.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/ceiling_queries"
+   ],
+   "display_values": [
+    "6",
+    "24",
+    "10"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "A separately written validator passed 18 of 18 checks, recomputed every number, and rejected 4 of 4 corrupted inputs.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "18",
+    "4"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A clean rerun gave the same tie verdict with mean difference -0.0375 (interval -0.092 to 0.017); per call the verdict matched on 742 of 744.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/rerun",
+    "results/rerun.json#/per_call",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "-0.0375",
+    "-0.092",
+    "0.017",
+    "742",
+    "744"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Planned minimum detectable effect at 24 queries was about 0.27 failure share; the tie rests on the equivalence margin, not on power for small gains.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/freeze.json"
+   ],
+   "display_values": [
+    "24",
+    "0.27"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "Baseline on an 8-query development slice with 4 mutants per method at 10 s: the 4 stable core queries succeeded on 52 of 52 calls and the 4 unstable core queries on 24 of 52, with zero sat verdicts, the same ordering the paper reports.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "results/baseline-dev-2/calls.jsonl"
+   ],
+   "display_values": [
+    "8",
+    "4",
+    "10",
+    "52",
+    "24",
+    "0"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Scope: one Z3 version, a 10 s limit where the paper used 60 s, and 24 of the 60 unstable core queries, chosen by small file size and mostly from the Dafny projects; the rename leaves datatype constructors untouched.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md",
+    "BASELINE_FIDELITY.md",
+    "results/freeze.json"
+   ],
+   "display_values": [
+    "10",
+    "60",
+    "24",
+    "60"
+   ]
+  }
+ ]
+}

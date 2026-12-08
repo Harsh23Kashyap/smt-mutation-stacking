@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Mariposa verdict tape: does a rename on top of a shuffle break more Z3 proofs</title>
+  <meta name="description" content="A small rerun and extension of Mariposa, which measures how meaning-preserving edits flip SMT proofs from pass to fail.">
+  <script type="module" crossorigin src="/smt-mutation-stacking/assets/main-DDgE1TUC.js"></script>
+  <link rel="stylesheet" crossorigin href="/smt-mutation-stacking/assets/main-Dnsdk6Nq.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded. The page reads one file, data.json, next to this page; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="question">
+        <div class="lead-text">
+          <p class="where">Mariposa, rerun and extended with Z3</p>
+          <h1 id="question">Does renaming symbols on top of an assertion shuffle break more Z3 proofs than the shuffle alone?</h1>
+          <p class="finding" data-claim="C1"></p>
+          <p class="control"><span class="label">Control, shuffle only:</span> <span data-claim="C3"></span></p>
+          <p><a class="action" href="#inspect">Inspect a query</a></p>
+        </div>
+        <figure class="lead-tape" aria-labelledby="lead-caption">
+          <div id="lead-tape"></div>
+          <figcaption id="lead-caption"></figcaption>
+          <div class="legend" id="legend" aria-label="Verdict marks"></div>
+        </figure>
+      </section>
+
+      <section aria-labelledby="paper">
+        <h2 id="paper">The paper: what Mariposa set out to measure</h2>
+        <div class="prose">
+          <p>An automated verifier such as Dafny or F* turns each proof obligation into a query for an SMT solver, and the proof passes when the solver answers unsat in time. Mariposa asks how fragile that is. It makes copies of a query that mean exactly the same thing and checks whether the solver still answers unsat on each copy.</p>
+          <p>The copies come from three edits: shuffling the order of assertions, renaming every symbol, and changing the solver's random seed. A query is unstable when some copies pass and others fail. Run over real verification projects, the paper found unstable queries in most of the projects it studied, found that shuffling exposed the most instability, then renaming, then reseeding, and released a benchmark of stable and unstable core queries. It lists combined edits, such as a shuffle plus a rename, as unexplored.</p>
+        </div>
+        <h3 id="rerun-ordering">Our rerun of the paper's ordering on an 8-query development slice</h3>
+        <p class="prose" data-claim="C10"></p>
+      </section>
+
+      <section aria-labelledby="extension">
+        <h2 id="extension">Our extension at 10 s on 24 unstable core queries: shuffle plus rename against shuffle alone</h2>
+        <div class="prose">
+          <p>Each query got 10 shuffle mutants, 10 rename mutants and 10 mutants that were shuffled and then renamed. Per query, d is the combined failure share minus the shuffle failure share. If assertion order and names were separate sources of change, d would sit above zero.</p>
+          <p data-claim="C2"></p>
+        </div>
+        <figure class="chart" aria-labelledby="chart-caption">
+          <div class="scroll-region" role="region" aria-label="Paired difference per query" tabindex="0" id="chart"></div>
+          <figcaption id="chart-caption">One dot per query: d for the 24 queries in this run. The band is the 95% interval of the mean, the dashed lines are the tie margin, the bar is the mean. The selected query is drawn in green.</figcaption>
+        </figure>
+        <ul class="notes">
+          <li data-claim="C6"></li>
+          <li data-claim="C5"></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="inspect" class="tool">
+        <h2 id="inspect">Inspect one query from the 24-query extension run</h2>
+        <p class="prose">Pick a query, read every solver verdict, compare the combined arm with one single-edit arm, and download the comparison. A bundled checker recomputes the download from the published data.</p>
+        <div class="controls">
+          <label class="field">
+            <span>Query</span>
+            <select id="query"></select>
+          </label>
+          <fieldset class="field">
+            <legend>Compare combined with</legend>
+            <label class="radio"><input type="radio" name="against" value="shuffle" checked> Shuffle only</label>
+            <label class="radio"><input type="radio" name="against" value="rename"> Rename only</label>
+          </fieldset>
+        </div>
+        <p class="file" id="file"></p>
+        <div id="tape"></div>
+        <p id="result" class="result" aria-live="polite"></p>
+        <div class="buttons">
+          <button id="play" type="button">Replay seeds</button>
+          <button id="reset" type="button">Show all seeds</button>
+          <span id="playstate" class="playstate">ready</span>
+          <button id="export" type="button" class="primary">Download comparison</button>
+        </div>
+        <details>
+          <summary>Every call for this query: verdict and seconds</summary>
+          <div class="scroll-region" role="region" aria-label="Calls for the selected query" tabindex="0">
+            <table id="calls"></table>
+          </div>
+        </details>
+      </section>
+
+      <section aria-labelledby="more" class="more">
+        <h2 id="more">Methods, checks and sources</h2>
+        <details>
+          <summary>Methods and limits of the extension</summary>
+          <div class="prose">
+            <p>Mutations are a Python reimplementation of the paper's shuffle and rename. Shuffle permutes assertions within each run of top-level asserts; rename maps every declared symbol through one random bijection. A combined mutant is shuffled with one seed and then renamed with another. Success means Z3 prints unsat inside the time limit; timeout and unknown count as failures. The protocol, cohort rule, endpoint, margin and verdict rules were sealed before any cohort query ran.</p>
+            <p data-claim="C11"></p>
+            <p data-claim="C9"></p>
+          </div>
+        </details>
+        <details>
+          <summary>Evidence and checks</summary>
+          <ul class="notes">
+            <li data-claim="C4"></li>
+            <li data-claim="C7"></li>
+            <li data-claim="C8"></li>
+          </ul>
+          <p class="meta" id="provenance"></p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul class="notes">
+            <li>Paper: Mariposa: Measuring SMT Instability in Automated Program Verification, FMCAD, <a href="https://www.andrew.cmu.edu/user/bparno/papers/mariposa.pdf">PDF on the author's page</a>, CC BY 4.0.</li>
+            <li>Tool: <a href="https://github.com/secure-foundations/mariposa">secure-foundations/mariposa</a>, MIT, read for the mutation and categorizer semantics; our mutator is a fresh reimplementation.</li>
+            <li>Queries: <a href="https://github.com/secure-foundations/mariposa-data">secure-foundations/mariposa-data</a>, no license file, so the queries are not redistributed here. Only query file names and per-call verdicts and times are published.</li>
+            <li>Solver: Z3 from the z3-solver wheel on PyPI, MIT.</li>
+            <li>Design review: the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Mariposa: Measuring SMT Instability in Automated Program Verification; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/smt-mutation-stacking">Source and supplied research evidence</a></p></body>
+</html>

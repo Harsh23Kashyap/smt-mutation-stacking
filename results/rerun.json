@@ -1,0 +1,47 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment (environment/.venv from uv.lock, z3-solver 4.12.2.0), no new build; PYTHONDONTWRITEBYTECODE=1, PYTHONNOUSERSITE=1, python -B -s; new output directory",
+ "commands": [
+  "cd ../../toolkit && PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 python3 -m prt heavy -- ./environment/.venv/bin/python -B -s ./scripts/run_mutants.py --phase extension --out results/extension-rerun",
+  "PYTHONDONTWRITEBYTECODE=1 ./environment/.venv/bin/python -B ./scripts/analyze.py ./results/extension-rerun",
+  "python -B validate/validate_extension.py results/extension-rerun extension-rerun",
+  "python -B validate/compare_rerun.py results/extension-1 results/extension-rerun"
+ ],
+ "compared": [
+  "recomputed/verdict (exact)",
+  "recomputed/primary_endpoint (tolerance 0.10)",
+  "call grid order (exact)"
+ ],
+ "excluded_fields": [
+  "seconds",
+  "per-call verdict (reported only, timeouts near 10 s depend on load)"
+ ],
+ "tolerances": {
+  "recomputed/primary_endpoint": 0.1
+ },
+ "first": {
+  "verdict": "tie within 0.10",
+  "mean_d": -0.041666666666666664,
+  "ci95": [
+   -0.09583333333333334,
+   0.012499999999999999
+  ]
+ },
+ "rerun": {
+  "verdict": "tie within 0.10",
+  "mean_d": -0.0375,
+  "ci95": [
+   -0.09166666666666667,
+   0.016666666666666663
+  ],
+  "validation_passed": true
+ },
+ "mean_d_gap": 0.004166666666666666,
+ "per_call": {
+  "n": 744,
+  "verdict_equal": 742,
+  "success_equal": 743
+ },
+ "matched": true,
+ "differences": []
+}

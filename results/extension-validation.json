@@ -1,0 +1,180 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension-1/calls.jsonl": "b79448059465b7d2e53238aecd746fc015797b9be9d9814281fbaf17a18025c1",
+  "results/extension-1/analysis.json": "7da73d6c6865690405de62c7a44b53ec2067818324e99c934525a057f24bb065"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "cohort hash matches PROTOCOL.md",
+   "ok": true,
+   "detail": "731576d8daee1fbbf6f4d0d5037668b50431dfa1df5a4bb073c4cc95ff3e83b0"
+  },
+  {
+   "name": "row count 744",
+   "ok": true,
+   "detail": "744 rows, 744 expected"
+  },
+  {
+   "name": "rows follow protocol grid order (query by size rank, method, seed)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no duplicate (query, method, seed)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "query set equals cohort ranks 5 to 28",
+   "ok": true,
+   "detail": "24 distinct queries"
+  },
+  {
+   "name": "receipt count equals row count",
+   "ok": true,
+   "detail": "744 receipts"
+  },
+  {
+   "name": "receipt i equals row i (result, job, input)",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "receipt input sha256 equals cached query file",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "success == (unsat and seconds < 10)",
+   "ok": true,
+   "detail": "0 rows break the identity"
+  },
+  {
+   "name": "no sat, parse error or other verdict",
+   "ok": true,
+   "detail": "0 disallowed verdicts"
+  },
+  {
+   "name": "each arm has 240 calls",
+   "ok": true,
+   "detail": "{\"shuffle\": 240, \"rename\": 240, \"combined\": 240}"
+  },
+  {
+   "name": "mean d equals analysis.json",
+   "ok": true,
+   "detail": "-0.041666666666666664 vs -0.041666666666666664"
+  },
+  {
+   "name": "95% interval equals analysis.json",
+   "ok": true,
+   "detail": "[-0.09583333333333334, 0.012499999999999999] vs [-0.09583333333333334, 0.012499999999999999]"
+  },
+  {
+   "name": "discordant count equals analysis.json",
+   "ok": true,
+   "detail": "10 vs 10"
+  },
+  {
+   "name": "verdict equals analysis.json",
+   "ok": true,
+   "detail": "tie within 0.10"
+  },
+  {
+   "name": "Wilcoxon p equals analysis.json",
+   "ok": true,
+   "detail": "0.1796875"
+  },
+  {
+   "name": "mechanism split equals analysis.json",
+   "ok": true,
+   "detail": "19 vs 5"
+  },
+  {
+   "name": "per-query shares equal analysis.json",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two rows",
+   "rejected": true,
+   "failed_checks": [
+    "rows follow protocol grid order (query by size rank, method, seed)",
+    "receipt i equals row i (result, job, input)"
+   ]
+  },
+  {
+   "name": "score change: one failed combined mutant set to unsat",
+   "rejected": true,
+   "failed_checks": [
+    "receipt i equals row i (result, job, input)",
+    "mean d equals analysis.json",
+    "95% interval equals analysis.json",
+    "discordant count equals analysis.json",
+    "verdict equals analysis.json",
+    "Wilcoxon p equals analysis.json",
+    "mechanism split equals analysis.json",
+    "per-query shares equal analysis.json"
+   ]
+  },
+  {
+   "name": "membership change: one query replaced by a name outside the cohort",
+   "rejected": true,
+   "failed_checks": [
+    "rows follow protocol grid order (query by size rank, method, seed)",
+    "query set equals cohort ranks 5 to 28",
+    "receipt i equals row i (result, job, input)",
+    "per-query shares equal analysis.json"
+   ]
+  },
+  {
+   "name": "label flip: one shuffle row relabelled combined",
+   "rejected": true,
+   "failed_checks": [
+    "rows follow protocol grid order (query by size rank, method, seed)",
+    "no duplicate (query, method, seed)",
+    "receipt i equals row i (result, job, input)",
+    "each arm has 240 calls",
+    "mean d equals analysis.json",
+    "95% interval equals analysis.json",
+    "verdict equals analysis.json",
+    "mechanism split equals analysis.json",
+    "per-query shares equal analysis.json"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": -0.041666666666666664,
+  "ci95": [
+   -0.09583333333333334,
+   0.012499999999999999
+  ],
+  "discordant_queries": 10,
+  "wilcoxon_p": 0.1796875,
+  "verdict": "tie within 0.10",
+  "ceiling_queries": 6,
+  "rename_sensitive_n": 19,
+  "rename_insensitive_n": 5,
+  "mean_diff_rename_sensitive": -0.0368421052631579,
+  "mean_diff_rename_insensitive": -0.06,
+  "verdicts": {
+   "timeout": 266,
+   "unknown": 91,
+   "unsat": 387
+  },
+  "arm_failures": {
+   "shuffle": 118,
+   "rename": 116,
+   "combined": 108
+  },
+  "arm_calls": {
+   "shuffle": 240,
+   "rename": 240,
+   "combined": 240
+  },
+  "original_failed": 15
+ }
+}

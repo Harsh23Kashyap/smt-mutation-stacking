@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["mariposa-tape-prefs"],
+  "steps": [
+    {"name": "choose a query with a combined gain", "actions": [{"select": ["#query", "d_lvbkv-lib-Lang-LinearSequence.i.dfy.Impl__LinearSequence__i.__default.AllocAndMoveLseq.smt2"]}], "expect": [{"text": ["#result", "Shuffle then rename failed 5 of 10; shuffle only failed 2 of 10"]}]},
+    {"name": "compare against rename", "actions": [{"click": "input[value=rename]"}], "expect": [{"text": ["#result", "rename only failed"]}]},
+    {"name": "open the call table", "actions": [{"click": ".tool summary"}], "expect": [{"visible": "#calls tbody tr"}, {"count": ["#calls tbody tr", 31]}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

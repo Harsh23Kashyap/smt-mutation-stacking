@@ -44,7 +44,7 @@ One solver version; a 10 s limit instead of the paper's 60 s; 24 of the 60 unsta
 
 Our code is MIT (LICENSE). The Mariposa tool is MIT; its benchmark has no license file, so no query is included. Z3 is MIT. Details in DATA_AND_LICENSES.md and THIRD_PARTY_NOTICES.md.
 
-Written with AI assistance; every number was checked against the saved outputs. This is an independent study, not affiliated with or endorsed by the paper's authors or Carnegie Mellon University.
+Every number was checked against the saved outputs. This is an independent study, not affiliated with or endorsed by the paper's authors or Carnegie Mellon University.
 
 ## Running the scripts from this repository
 

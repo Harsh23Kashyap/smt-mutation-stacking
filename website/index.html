@@ -33,7 +33,7 @@
       </section>
 
       <section aria-labelledby="paper">
-        <h2 id="paper">The paper: what Mariposa set out to measure</h2>
+        <h2 id="paper">How Mariposa measures solver instability</h2>
         <div class="prose">
           <p>An automated verifier such as Dafny or F* turns each proof obligation into a query for an SMT solver, and the proof passes when the solver answers unsat in time. Mariposa asks how fragile that is. It makes copies of a query that mean exactly the same thing and checks whether the solver still answers unsat on each copy.</p>
           <p>The copies come from three edits: shuffling the order of assertions, renaming every symbol, and changing the solver's random seed. A query is unstable when some copies pass and others fail. Run over real verification projects, the paper found unstable queries in most of the projects it studied, found that shuffling exposed the most instability, then renaming, then reseeding, and released a benchmark of stable and unstable core queries. It lists combined edits, such as a shuffle plus a rename, as unexplored.</p>
@@ -59,7 +59,7 @@
       </section>
 
       <section aria-labelledby="inspect" class="tool">
-        <h2 id="inspect">Inspect one query from the 24-query extension run</h2>
+        <h2 id="inspect">Inspect the saved solver outcomes for one of the 24 queries</h2>
         <p class="prose">Pick a query, read every solver verdict, compare the combined arm with one single-edit arm, and download the comparison. A bundled checker recomputes the download from the published data.</p>
         <div class="controls">
           <label class="field">

@@ -12,7 +12,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" class="error" hidden>
       <p>The saved results could not be loaded. The page reads one file, data.json, next to this page; check the connection and try again.</p>
@@ -22,7 +22,7 @@
       <section class="lead" aria-labelledby="question">
         <div class="lead-text">
           <p class="where">Mariposa, rerun and extended with Z3</p>
-          <h1 id="question">Does renaming symbols on top of an assertion shuffle break more Z3 proofs than the shuffle alone?</h1>
+          <h1 id="question">Renaming on top of a shuffle did not increase proof failures</h1>
           <p class="finding" data-claim="C1"></p>
           <p class="control"><span class="label">Control, shuffle only:</span> <span data-claim="C3"></span></p>
           <p><a class="action" href="#inspect">Inspect a query</a></p>

@@ -1,5 +1,7 @@
 # Combined shuffle and rename mutations on Mariposa unstable queries
 
+[Open the interactive study](https://harsh23kashyap.github.io/smt-mutation-stacking/)
+
 This project reruns part of the Mariposa study of SMT instability (Zhou, Bosamiya, Takashima, Li, Heule and Parno, FMCAD 2023) on a laptop, then tests one new question with a sealed protocol.
 
 ## Question
